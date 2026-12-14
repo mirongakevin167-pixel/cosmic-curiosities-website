@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#070b18">
+  <title>Cosmic Curiosities — Space Facts</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --ink: #f5f3ff;
+      --muted: #a7a5bd;
+      --violet: #a78bfa;
+      --cyan: #67e8f9;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      padding: 28px 20px;
+      color: var(--ink);
+      background-color: #070b18;
+      background-image:
+        radial-gradient(ellipse at 50% 110%, rgba(80, 52, 150, 0.3), transparent 55%),
+        radial-gradient(ellipse at 15% 15%, rgba(38, 81, 132, 0.18), transparent 35%),
+        linear-gradient(rgba(7, 11, 24, 0.78), rgba(7, 11, 24, 0.88)),
+        var(--fact-background, none);
+      background-position: center;
+      background-repeat: no-repeat;
+      background-size: auto, auto, auto, cover;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
+        "Segoe UI", sans-serif;
+    }
+
+    body::before,
+    body::after {
+      position: fixed;
+      z-index: -1;
+      inset: 0;
+      content: "";
+      pointer-events: none;
+    }
+
+    body::before {
+      --star-opacity: 0.7;
+
+      opacity: 0.7;
+      animation: star-twinkle 8s ease-in-out infinite;
+      background-image:
+        radial-gradient(1px 1px at 8% 18%, #fff 98%, transparent),
+        radial-gradient(1px 1px at 19% 73%, #b8d7ff 98%, transparent),
+        radial-gradient(1.5px 1.5px at 31% 42%, #fff 98%, transparent),
+        radial-gradient(1px 1px at 43% 12%, #d7ccff 98%, transparent),
+        radial-gradient(1px 1px at 57% 81%, #fff 98%, transparent),
+        radial-gradient(1.5px 1.5px at 68% 28%, #b8d7ff 98%, transparent),
+        radial-gradient(1px 1px at 79% 63%, #fff 98%, transparent),
+        radial-gradient(1px 1px at 92% 17%, #d7ccff 98%, transparent);
+      background-size: 370px 300px;
+    }
+
+    body::after {
+      --star-opacity: 0.35;
+
+      opacity: 0.35;
+      animation: star-twinkle 11s ease-in-out -4s infinite;
+      background-image:
+        radial-gradient(1px 1px at 12% 54%, #fff 98%, transparent),
+        radial-gradient(1.5px 1.5px at 27% 9%, #c4b5fd 98%, transparent),
+        radial-gradient(1px 1px at 49% 58%, #b8d7ff 98%, transparent),
+        radial-gradient(1px 1px at 74% 91%, #fff 98%, transparent),
+        radial-gradient(1px 1px at 88% 43%, #c4b5fd 98%, transparent);
+      background-size: 510px 390px;
+    }
+
+    @keyframes star-twinkle {
+      0%,
+      100% {
+        opacity: var(--star-opacity);
+      }
+
+      50% {
+        opacity: calc(var(--star-opacity) * 0.45);
+      }
+    }
+
+    main {
+      width: min(660px, 100%);
+      text-align: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      margin: 0 0 18px;
+      color: var(--cyan);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+    }
+
+    .eyebrow::before {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: currentColor;
+      box-shadow: 0 0 12px currentColor;
+      content: "";
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(38px, 9vw, 68px);
+      line-height: 1.02;
+      letter-spacing: -0.06em;
+    }
+
+    h1 span {
+      color: var(--violet);
+    }
+
+    .intro {
+      margin: 16px 0 30px;
+      color: var(--muted);
+      font-size: 16px;
+      line-height: 1.6;
+    }
+
+    .fact-experience {
+      padding: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 32px;
+      background: rgba(255, 255, 255, 0.055);
+      box-shadow: 0 24px 80px rgba(0, 0, 0, 0.2), inset 0 1px rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+    }
+
+    .fact-card {
+      position: relative;
+      min-height: 270px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 38px clamp(24px, 7vw, 64px);
+      overflow: hidden;
+      border: 1px solid rgba(167, 139, 250, 0.22);
+      border-radius: 26px;
+      background: linear-gradient(145deg, rgba(28, 27, 55, 0.9), rgba(13, 19, 38, 0.9));
+      box-shadow: 0 24px 90px rgba(0, 0, 0, 0.35), inset 0 1px rgba(255, 255, 255, 0.04);
+    }
+
+    .fact-card::before {
+      position: absolute;
+      top: -90px;
+      right: -70px;
+      width: 230px;
+      height: 230px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(103, 232, 249, 0.1), transparent 68%);
+      content: "";
+      pointer-events: none;
+    }
+
+    .fact-label {
+      margin-bottom: 18px;
+      color: var(--violet);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+
+    .fact {
+      flex: 1;
+      margin: 0;
+      font-size: clamp(21px, 4.5vw, 30px);
+      font-weight: 550;
+      line-height: 1.45;
+      text-wrap: balance;
+    }
+
+    .fact-content {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+    }
+
+    .fact.is-entering {
+      animation: fact-fade-in 500ms cubic-bezier(0.2, 0.7, 0.3, 1) both;
+    }
+
+    @keyframes fact-fade-in {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .progress-track {
+      width: min(280px, 100%);
+      height: 4px;
+      margin-top: 22px;
+      overflow: hidden;
+      border-radius: 999px;
+      background: rgba(167, 139, 250, 0.18);
+    }
+
+    .progress-fill {
+      width: 0;
+      height: 100%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, var(--violet), var(--cyan));
+      box-shadow: 0 0 12px rgba(103, 232, 249, 0.5);
+      transition: width 350ms ease;
+    }
+
+    button {
+      margin-top: 24px;
+      padding: 15px 23px;
+      border: 0;
+      border-radius: 14px;
+      background: linear-gradient(110deg, #8b5cf6, #6d5de7);
+      box-shadow: 0 8px 28px rgba(124, 92, 246, 0.28);
+      color: white;
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 160ms ease, box-shadow 160ms ease;
+    }
+
+    button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 34px rgba(124, 92, 246, 0.4);
+    }
+
+    button:active {
+      transform: translateY(0);
+    }
+
+    button:focus-visible {
+      outline: 3px solid var(--cyan);
+      outline-offset: 4px;
+    }
+
+    .copy-button {
+      flex: none;
+      margin: 0;
+      padding: 8px 12px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.07);
+      box-shadow: none;
+      color: var(--muted);
+      font-size: 12px;
+      transition: background 160ms ease, color 160ms ease, border-color 160ms ease;
+    }
+
+    .copy-button:hover {
+      transform: none;
+      border-color: rgba(103, 232, 249, 0.4);
+      background: rgba(103, 232, 249, 0.12);
+      box-shadow: none;
+      color: var(--cyan);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+        animation: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <p class="eyebrow">A little wonder from the universe</p>
+    <h1>Cosmic <span>Curiosities</span></h1>
+    <p class="intro">The universe is stranger than fiction. Explore one fascinating fact at a time.</p>
+
+    <div class="fact-experience">
+      <section class="fact-card" aria-live="polite" aria-atomic="true">
+        <span class="fact-label">Space fact</span>
+        <div class="fact-content">
+          <p class="fact" id="fact"></p>
+          <button class="copy-button" id="copyFact" type="button">Copy</button>
+        </div>
+        <div class="progress-track" id="factProgress" role="progressbar"
+          aria-label="Facts explored" aria-valuemin="0" aria-valuemax="12" aria-valuenow="0">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+      </section>
+
+      <button id="newFact" type="button">Discover another fact <span aria-hidden="true">→</span></button>
+    </div>
+  </main>
+
+  <script>
+    const facts = [
+      {
+        factText: "A day on Venus is longer than its year: Venus takes about 243 Earth days to spin once, but only 225 days to orbit the Sun.",
+        backgroundImage: "https://images.unsplash.com/photo-1614728263952-84ea256f9679?auto=format&fit=crop&w=2400&q=85"
+      },
+      {
+        factText: "Neutron stars are so dense that a teaspoon of their material would have a mass of about a billion tonnes on Earth.",
+        backgroundImage: "https://images.unsplash.com/photo-1462331940025-496dfbfc7564?auto=format&fit=crop&w=2400&q=85"
+      },
+      {
+        factText: "Light from the Sun takes about 8 minutes and 20 seconds to reach Earth.",
+        backgroundImage: "https://images.unsplash.com/photo-1506318137071-a8e063b4bec0?auto=format&fit=crop&w=2400&q=85"
+      },
+      {
+        factText: "Saturn is less dense than water, so in a vast enough ocean it would float.",
+        backgroundImage: "https://images.unsplash.com/photo-1614732484003-ef9881555dc3?auto=format&fit=crop&w=2400&q=85"
+      },
+      {
+        factText: "Footprints left by Apollo astronauts on the Moon can last for millions of years because there is no wind or rain to erase them.",
+        backgroundImage: "https://images.unsplash.com/photo- lunar-surface?auto=format&fit=crop&w=2400&q=85"
+      },
+      {
+        factText: "Jupiter's Great Red Spot is a giant storm that has been observed for at least 150 years.",
+        backgroundImage: "https://images.unsplash.com/photo-1614732484003-ef9881555dc3?auto=format&fit=crop&w=2400&q=85"
+      },
+      {
+        factText: "The International Space Station circles Earth roughly once every 90 minutes, giving its crew about 16 sunrises each day.",
+        backgroundImage: "https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?auto=format&fit=crop&w=2400&q=85"
+      },
+      {
+        factText: "A million Earths could fit inside the Sun by volume.",
+        backgroundImage: "https://images.unsplash.com/photo-1534796636912-3b95b3ab5986?auto=format&fit=crop&w=2400&q=85"
+      },
+      {
+        factText: "Some stars are so large that, if placed where our Sun is, their outer layers would reach beyond Jupiter's orbit.",
+        backgroundImage: "https://images.unsplash.com/photo-1462331940025-496dfbfc7564?auto=format&fit=crop&w=2400&q=85"
+      },
+      {
+        factText: "The Milky Way and Andromeda galaxies are moving toward each other and are expected to merge billions of years from now.",
+        backgroundImage: "https://images.unsplash.com/photo-1534796636912-3b95b3ab5986?auto=format&fit=crop&w=2400&q=85"
+      },
+      {
+        factText: "There are more stars in the observable universe than grains of sand on all of Earth's beaches.",
+        backgroundImage: "https://images.unsplash.com/photo-1419242902214-272b3f66ee7a?auto=format&fit=crop&w=2400&q=85"
+      },
+      {
+        factText: "On Mars, sunsets can appear blue because fine dust in its atmosphere scatters sunlight differently from Earth's atmosphere.",
+        backgroundImage: "https://images.unsplash.com/photo-1614728894747-a83421e2b9c9?auto=format&fit=crop&w=2400&q=85"
+      }
+    ];
+
+    let currentIndex = -1;
+    let typingTimer;
+    let factsViewed = 0;
+    const factElement = document.querySelector("#fact");
+    const progressElement = document.querySelector("#factProgress");
+    const progressFill = document.querySelector("#progressFill");
+    const button = document.querySelector("#newFact");
+    const copyButton = document.querySelector("#copyFact");
+    let copyResetTimer;
+
+    function showRandomFact(shouldType = false) {
+      let nextIndex;
+
+      do {
+        nextIndex = Math.floor(Math.random() * facts.length);
+      } while (nextIndex === currentIndex && facts.length > 1);
+
+      clearInterval(typingTimer);
+      currentIndex = nextIndex;
+      document.body.style.setProperty(
+        "--fact-background",
+        `url("${facts[currentIndex].backgroundImage}")`
+      );
+      factsViewed = Math.min(factsViewed + 1, facts.length);
+      progressElement.setAttribute("aria-valuenow", factsViewed);
+      progressElement.setAttribute("aria-valuetext", `${factsViewed} of ${facts.length} facts explored`);
+      progressFill.style.width = `${(factsViewed / facts.length) * 100}%`;
+      factElement.classList.remove("is-entering");
+      void factElement.offsetWidth;
+      factElement.classList.add("is-entering");
+
+      const { factText } = facts[currentIndex];
+      const characters = Array.from(factText);
+      if (!shouldType || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        factElement.textContent = factText;
+        return;
+      }
+
+      factElement.textContent = "";
+      let characterIndex = 0;
+      typingTimer = setInterval(() => {
+        factElement.textContent += characters[characterIndex];
+        characterIndex += 1;
+
+        if (characterIndex === characters.length) {
+          clearInterval(typingTimer);
+        }
+      }, 20);
+    }
+
+    async function copyCurrentFact() {
+      clearTimeout(copyResetTimer);
+
+      try {
+        await navigator.clipboard.writeText(facts[currentIndex]);
+        copyButton.textContent = "Copied!";
+      } catch (error) {
+        console.error("Could not copy the fact to the clipboard.", error);
+        copyButton.textContent = "Copy failed";
+      }
+
+      copyResetTimer = setTimeout(() => {
+        copyButton.textContent = "Copy";
+      }, 1500);
+    }
+
+    button.addEventListener("click", () => showRandomFact(true));
+    copyButton.addEventListener("click", copyCurrentFact);
+    showRandomFact();
+  </script>
+</body>
+</html>
+Read , lines 1 to 125
+Completed with input: {
+  "path": "/workspaces/keyvanmiropixel/index.html",
+  "view_range": [
+    1,
+    125
+  ]
+}
+
+Read , lines 215 to 278
+Completed with input: {
+  "path": "/workspaces/keyvanmiropixel/index.html",
+  "view_range": [
+    215,
+    278
+  ]
+}
+
+Edit 
+
+Ran terminal command: git diff --check
+
+Added a styled header reading “My First AI-Built Website by Kevin Mironga” above the space-facts content in `index.html`. `git diff --check` passes.
